@@ -1,0 +1,13 @@
+import { Check, Sparkles } from 'lucide-react'
+import { motion } from 'framer-motion'
+import SectionHeading from '../ui/SectionHeading'
+
+const plans = [
+  { name: 'Starter', price: '$49', description: 'For independent stations getting organised.', features: ['1 fuel station', 'Core sales & inventory', 'Basic reports', 'Email support'] },
+  { name: 'Professional', price: '$99', description: 'For growing operations that need intelligence.', features: ['Up to 5 fuel stations', 'Everything in Starter', 'AI analytics & forecasts', 'Customer management', 'Priority support'], featured: true },
+  { name: 'Enterprise', price: 'Custom', description: 'For multi-location networks at scale.', features: ['Unlimited fuel stations', 'Everything in Professional', 'Custom integrations', 'Dedicated success manager', 'Advanced roles & controls'] },
+]
+
+export default function Pricing() {
+  return <section id="pricing" className="section-space"><div className="section-wrap"><SectionHeading eyebrow="Flexible plans" title="Price your growth with clarity" description="Start with the essentials, then unlock the intelligence your operation needs as it grows." /><div className="mx-auto mt-12 grid max-w-5xl gap-5 lg:grid-cols-3 lg:items-center">{plans.map((plan, index) => <motion.article key={plan.name} initial={{ opacity: 0, y: 22 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: index * 0.1 }} className={`relative rounded-xl border p-6 ${plan.featured ? 'border-orange bg-orange/[0.07] shadow-glow lg:py-8' : 'border-white/10 bg-white/[0.03]'}`}>{plan.featured && <span className="absolute -top-3 left-1/2 inline-flex -translate-x-1/2 items-center gap-1 rounded-full bg-orange px-3 py-1 text-[10px] font-bold text-white"><Sparkles className="size-3" /> Most popular</span>}<h3 className="display-font text-lg font-bold text-white">{plan.name}</h3><p className="mt-2 min-h-10 text-sm leading-5 text-slate-400">{plan.description}</p><div className="mt-6 flex items-end gap-1"><span className="display-font text-4xl font-extrabold text-white">{plan.price}</span>{plan.price !== 'Custom' && <span className="mb-1 text-sm text-slate-400">/month</span>}</div><a href="#contact" className={`mt-6 flex w-full justify-center rounded-lg px-4 py-3 text-sm font-bold transition ${plan.featured ? 'bg-orange text-white hover:bg-orange/90' : 'border border-white/15 bg-white/5 text-white hover:bg-white/10'}`}>Choose {plan.name}</a><ul className="mt-6 space-y-3 border-t border-white/10 pt-6">{plan.features.map((feature) => <li key={feature} className="flex gap-2 text-sm text-slate-300"><Check className="mt-0.5 size-4 shrink-0 text-cyan" />{feature}</li>)}</ul></motion.article>)}</div></div></section>
+}

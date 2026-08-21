@@ -1,0 +1,25 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { @apply bg-ink font-sans text-slate-100 antialiased; }
+  * { @apply border-line; }
+  ::selection { @apply bg-orange/30 text-white; }
+}
+
+@layer components {
+  .page-shell { @apply overflow-hidden bg-ink; }
+  .section-wrap { @apply mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10; }
+  .section-space { @apply py-20 sm:py-24 lg:py-28; }
+  .eyebrow { @apply mb-3 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-cyan; }
+  .display-font { font-family: 'Manrope', sans-serif; }
+  .glass-card { @apply border border-white/10 bg-white/[0.035] shadow-card backdrop-blur-md; }
+  .primary-button { @apply inline-flex items-center justify-center gap-2 rounded-lg bg-orange px-5 py-3 text-sm font-bold text-white shadow-glow transition duration-200 hover:-translate-y-0.5 hover:bg-orange/90 focus:outline-none focus:ring-2 focus:ring-orange focus:ring-offset-2 focus:ring-offset-ink; }
+  .secondary-button { @apply inline-flex items-center justify-center gap-2 rounded-lg border border-white/15 bg-white/5 px-5 py-3 text-sm font-bold text-white transition duration-200 hover:-translate-y-0.5 hover:border-cyan/50 hover:bg-cyan/10 focus:outline-none focus:ring-2 focus:ring-cyan focus:ring-offset-2 focus:ring-offset-ink; }
+  .form-control { @apply h-11 w-full rounded-lg border border-white/10 bg-white/[0.035] px-3 text-sm font-normal text-white outline-none transition focus:border-cyan/60 focus:ring-2 focus:ring-cyan/10; }
+  .form-control option { @apply bg-[#0b192a] text-white; }
+}

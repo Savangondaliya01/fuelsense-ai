@@ -1,0 +1,11 @@
+
+> fuelsense-ai@0.0.0 dev
+> vite --host 127.0.0.1 --port 5173
+
+
+  VITE v8.2.1  ready in 297 ms
+
+  ➜  Local:   http://127.0.0.1:5173/
+  ➜  press h + enter to show help
+10:38:40 am [vite] (client) hmr update /src/App.tsx, /src/index.css
+10:39:24 am [vite] (client) hmr update /src/App.tsx, /src/index.css
